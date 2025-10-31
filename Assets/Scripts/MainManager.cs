@@ -17,8 +17,9 @@ public class MainManager : MonoBehaviour
     private int m_Points;
     
     private bool m_GameOver = false;
-
     
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -55,6 +56,7 @@ public class MainManager : MonoBehaviour
         }
         else if (m_GameOver)
         {
+            GameManager.Instance.SaveBestScore();
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -68,8 +70,14 @@ public class MainManager : MonoBehaviour
         ScoreText.text = $"Score : {m_Points}";
     }
 
+
     public void GameOver()
     {
+        if (GameManager.Instance.bestScore < m_Points)
+        {
+            GameManager.Instance.currentScore = m_Points;
+        }
+
         m_GameOver = true;
         GameOverText.SetActive(true);
     }
